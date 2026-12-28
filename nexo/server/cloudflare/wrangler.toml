@@ -1,0 +1,19 @@
+name = "nexo"
+main = "worker.js"
+compatibility_date = "2026-09-01"
+compatibility_flags = ["nodejs_compat"]
+
+[[durable_objects.bindings]]
+name = "NEXO"
+class_name = "Nexo"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Nexo"]
+
+[vars]
+# Real value removed. Put your own Apps Script URL here.
+MAIL_URL = "YOUR_APPS_SCRIPT_URL"
+# Secret removed. Put your own key here.
+MAIL_KEY = "YOUR_MAIL_KEY"
+

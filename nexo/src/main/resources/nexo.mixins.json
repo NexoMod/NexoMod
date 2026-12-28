@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "uz.dostlar.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": ["MouseMixin", "ScreenHoverMixin", "E4allChatMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

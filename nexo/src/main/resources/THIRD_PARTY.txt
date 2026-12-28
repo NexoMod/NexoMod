@@ -1,0 +1,2 @@
+Emoji graphics: Twemoji, (c) Twitter and contributors, CC-BY 4.0 (https://github.com/jdecked/twemoji), resized.
+e4all (https://github.com/Synquox/e4all), MIT License, see LICENSE-e4all.txt

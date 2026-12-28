@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "nexo",
+  "version": "0.1.0",
+  "name": "Nexo",
+  "icon": "assets/nexo/icon.png",
+  "environment": "client",
+  "mixins": ["nexo.mixins.json"],
+  "entrypoints": {
+    "client": [
+      "uz.dostlar.DostlarClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.19.0",
+    "minecraft": "26.1.2",
+    "fabric-api": "*",
+    "java": ">=25"
+  },
+  "jars": [
+    {
+      "file": "META-INF/jars/e4all.jar"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+plugins { id 'net.fabricmc.fabric-loom' version "${loom_version}" }
+
+version = '0.1.0'
+group = 'uz.dostlar'
+
+dependencies {
+    minecraft "com.mojang:minecraft:${minecraft_version}"
+    implementation "net.fabricmc:fabric-loader:${loader_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${fabric_api_version}"
+}
+
+tasks.withType(JavaCompile).configureEach { options.release = 25; options.encoding = 'UTF-8' }
+
+// e4all (MIT, https://github.com/Synquox/e4all) is not stored in this repository.
+// It is downloaded from Modrinth, checked against a fixed SHA-512 and bundled unmodified.
+repositories {
+    exclusiveContent {
+        forRepository { maven { url = 'https://api.modrinth.com/maven' } }
+        filter { includeGroup 'maven.modrinth' }
+    }
+}
+
+configurations { e4all { transitive = false } }
+dependencies { e4all 'maven.modrinth:e4all:3.0.0-beta-fabric-modern' }
+
+def e4allSha512 = '4cee7b5f563afdc87e1c73598f46761f07db2ad3d19e2dfe3538e59d51880020dcfa100f2d93c48ca896a79039d448d1d56be494da0ad56de872ebc44c608148'
+
+processResources {
+    from(configurations.e4all) {
+        into 'META-INF/jars'
+        rename { 'e4all.jar' }
+    }
+    doFirst {
+        def digest = java.security.MessageDigest.getInstance('SHA-512')
+        def actual = digest.digest(configurations.e4all.singleFile.bytes).encodeHex().toString()
+        if (actual != e4allSha512) throw new GradleException("e4all hash mismatch: " + actual)
+    }
+}
+
+tasks.withType(AbstractArchiveTask).configureEach {
+    preserveFileTimestamps = false
+    reproducibleFileOrder = true
+}
